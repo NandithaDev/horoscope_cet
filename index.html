@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CET Tech Horoscope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #0f0f1f, #000);
+      color: #f5f5f5;
+      font-family: 'Changa One', cursive;
+      overflow: hidden;
+    }
+    .container {
+      text-align: center;
+      max-width: 700px;
+      padding: 20px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(45deg, #8e2de2, #4a00e0);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 15px rgba(142, 45, 226, 0.7);
+    }
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(74, 0, 224, 0.9);
+    }
+    .message {
+      font-size: 1.5rem;
+      margin: 20px 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .show {
+      opacity: 1;
+    }
+    .highlight {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #ffcc00;
+      text-shadow: 0 0 20px #ffcc00, 0 0 40px #ff6600;
+      margin-top: 30px;
+      animation: pulse 1.5s infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+    .stars {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔮 Discover Your CET Tech Horoscope 🔮</h1>
+    <button id="startBtn">See Your Horoscope</button>
+    <div id="messages"></div>
+  </div>
+
+  <script>
+    // Twinkling stars background
+    for (let i = 0; i < 80; i++) {
+      let star = document.createElement("div");
+      star.classList.add("stars");
+      star.style.top = Math.random() * window.innerHeight + "px";
+      star.style.left = Math.random() * window.innerWidth + "px";
+      star.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(star);
+    }
+
+    const messages = [
+      "✨ You are the Debugger — forever fixing everyone else’s mistakes.",
+      "🖥️ Your stars align with Python; beware of semicolons.",
+      "🌌 Git conflicts are your destiny, but so are great merges.",
+      "🔧 The compiler sees your future… and it has zero errors.",
+      "🚀 You were born under the sign of Stack Overflow.",
+      "👾 Beware: Java exceptions are following you today.",
+      "⚡ Caffeine is your cosmic energy source.",
+      "📡 You will soon meet a stranger… named Segmentation Fault.",
+      "🔮 Your lucky number is 404.",
+      "📝 Today is the day you finally comment your code.",
+      "🧩 Beware of infinite loops… in life and in C.",
+      "🌟 You will discover a new bug — and name it after yourself.",
+      "🎮 Your future is Ctrl+Z, undoing bad decisions.",
+      "📚 Knowledge of regex shall save you soon.",
+      "🥤 Your soulmate is probably debugging in the canteen right now."
+    ];
+
+    const btn = document.getElementById("startBtn");
+    const msgDiv = document.getElementById("messages");
+
+    function getRandomMessages(arr, num) {
+      const shuffled = [...arr].sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, num);
+    }
+
+    btn.addEventListener("click", () => {
+      btn.style.display = "none";
+      msgDiv.innerHTML = ""; // Clear previous
+
+      const chosen = getRandomMessages(messages, 2);
+      let i = 0;
+
+      function showNext() {
+        if (i < chosen.length) {
+          const msg = document.createElement("div");
+          msg.classList.add("message");
+          msg.innerText = chosen[i];
+          msgDiv.appendChild(msg);
+          setTimeout(() => msg.classList.add("show"), 100);
+          i++;
+          setTimeout(showNext, 2000);
+        } else {
+          const finalMsg = document.createElement("div");
+          finalMsg.classList.add("highlight");
+          finalMsg.innerHTML = 
+            "🌟 The real prediction: <br><br>" +
+            "You should come to <br>" +
+            "TinkerHub’s Orientation <br>" +
+            "📅 23rd September (Tuesday) <br>" +
+            "⏰ 4:15 PM 🌟";
+          msgDiv.appendChild(finalMsg);
+        }
+      }
+
+      showNext();
+    });
+  </script>
+</body>
+</html>
